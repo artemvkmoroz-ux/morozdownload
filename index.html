@@ -25,7 +25,6 @@
     -webkit-font-smoothing:antialiased;
   }
 
-  /* ===== ФОН ===== */
   .aurora{
     position:fixed;inset:-30%;z-index:-4;
     background:
@@ -84,7 +83,6 @@
     100%{transform:translateY(-115vh) scale(1.3);opacity:0}
   }
 
-  /* ===== ГЛАВНЫЙ ЭКРАН ===== */
   .home{
     min-height:100vh;min-height:100dvh;
     display:flex;flex-direction:column;
@@ -129,10 +127,9 @@
     animation:fadeUp .9s .2s cubic-bezier(.16,1,.3,1) both;
   }
 
-  /* ===== КНОПКИ ===== */
   .buttons{
     display:flex;flex-wrap:wrap;gap:18px;justify-content:center;
-    width:100%;max-width:900px;
+    width:100%;max-width:940px;
   }
   .app-btn{
     position:relative;flex:1 1 230px;max-width:270px;min-height:165px;
@@ -148,13 +145,14 @@
     animation:fadeUp .8s cubic-bezier(.16,1,.3,1) both;
     box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
   }
-  .app-btn:nth-child(1){animation-delay:.22s}
-  .app-btn:nth-child(2){animation-delay:.3s}
-  .app-btn:nth-child(3){animation-delay:.38s}
-  .app-btn:nth-child(4){animation-delay:.46s}
-  .app-btn:nth-child(5){animation-delay:.54s}
-  .app-btn:nth-child(6){animation-delay:.62s}
-  .app-btn:nth-child(7){animation-delay:.7s}
+  .app-btn:nth-child(1){animation-delay:.18s}
+  .app-btn:nth-child(2){animation-delay:.26s}
+  .app-btn:nth-child(3){animation-delay:.34s}
+  .app-btn:nth-child(4){animation-delay:.42s}
+  .app-btn:nth-child(5){animation-delay:.5s}
+  .app-btn:nth-child(6){animation-delay:.58s}
+  .app-btn:nth-child(7){animation-delay:.66s}
+  .app-btn:nth-child(8){animation-delay:.74s}
 
   .app-btn::before{
     content:'';position:absolute;inset:0;
@@ -184,6 +182,7 @@
   .app-btn.feather{--g1:#a78bfa;--g2:#f472b6;--shadow:rgba(167,139,250,.6)}
   .app-btn.ipa{--g1:#60a5fa;--g2:#8b5cf6;--shadow:rgba(96,165,250,.55)}
   .app-btn.library{--g1:#f472b6;--g2:#f59e0b;--shadow:rgba(244,114,182,.55)}
+  .app-btn.tendies{--g1:#fbbf24;--g2:#f472b6;--shadow:rgba(251,191,36,.55)}
 
   .app-btn .emoji{
     position:relative;z-index:2;font-size:38px;line-height:1;
@@ -206,7 +205,6 @@
     color:#4b5163;font-size:12px;letter-spacing:.5px;
   }
 
-  /* ===== ОВЕРЛЕЙ ===== */
   .overlay{
     position:fixed;inset:0;z-index:100;display:flex;
     background:#04050a;opacity:0;visibility:hidden;
@@ -233,6 +231,7 @@
   .overlay.feather{--o1:rgba(167,139,250,.6);--o2:rgba(244,114,182,.5)}
   .overlay.ipa{--o1:rgba(96,165,250,.6);--o2:rgba(139,92,246,.5)}
   .overlay.library{--o1:rgba(244,114,182,.6);--o2:rgba(245,158,11,.5)}
+  .overlay.tendies{--o1:rgba(251,191,36,.6);--o2:rgba(244,114,182,.5)}
 
   .overlay-scroll{
     position:relative;z-index:2;width:100%;height:100%;
@@ -285,6 +284,7 @@
   .overlay.feather .ov-icon{--ic1:#a78bfa;--ic2:#f472b6;--icShadow:rgba(167,139,250,.75)}
   .overlay.ipa .ov-icon{--ic1:#60a5fa;--ic2:#8b5cf6;--icShadow:rgba(96,165,250,.75)}
   .overlay.library .ov-icon{--ic1:#f472b6;--ic2:#f59e0b;--icShadow:rgba(244,114,182,.75)}
+  .overlay.tendies .ov-icon{--ic1:#fbbf24;--ic2:#f472b6;--icShadow:rgba(251,191,36,.75)}
 
   .ov-title{
     font-size:clamp(30px,6vw,46px);font-weight:900;letter-spacing:-1.2px;
@@ -297,7 +297,6 @@
   .ov-sub{color:var(--muted);font-size:15.5px;line-height:1.5}
   .ov-sub code{background:rgba(255,255,255,.1);padding:2px 7px;border-radius:6px;color:#67e8f9;font-size:14px}
 
-  /* ===== ШАГИ ===== */
   .steps-list{display:flex;flex-direction:column;gap:16px}
   .step{
     position:relative;display:flex;gap:18px;
@@ -424,6 +423,62 @@
   }
   .ipa-hint code{background:rgba(255,255,255,.1);padding:2px 7px;border-radius:6px;color:#67e8f9}
 
+  /* ===== БИБЛИОТЕКА TENDIES ===== */
+  .tendies-list{display:flex;flex-direction:column;gap:16px}
+  .tendies-item{
+    display:flex;align-items:center;gap:18px;
+    padding:20px 22px;border-radius:20px;
+    background:rgba(255,255,255,.045);
+    border:1px solid rgba(255,255,255,.09);
+    backdrop-filter:blur(16px) saturate(1.3);
+    -webkit-backdrop-filter:blur(16px) saturate(1.3);
+    transition:transform .35s cubic-bezier(.16,1,.3,1), border-color .35s, background .35s, box-shadow .35s;
+    animation:stepIn .55s cubic-bezier(.16,1,.3,1) both;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+  }
+  .tendies-item:hover{
+    transform:translateX(8px);
+    background:rgba(255,255,255,.075);
+    border-color:rgba(255,255,255,.22);
+    box-shadow:0 16px 40px -18px rgba(251,191,36,.6), inset 0 1px 0 rgba(255,255,255,.1);
+  }
+  .tendies-item .file-icon{
+    flex-shrink:0;width:50px;height:50px;border-radius:15px;
+    display:grid;place-items:center;font-size:24px;
+    background:linear-gradient(135deg,#fbbf24,#f472b6);
+    box-shadow:0 10px 26px -8px rgba(251,191,36,.75), inset 0 1px 0 rgba(255,255,255,.3);
+    transition:transform .4s cubic-bezier(.16,1,.3,1);
+  }
+  .tendies-item:hover .file-icon{transform:scale(1.1) rotate(-6deg)}
+  .tendies-item .file-info{flex:1;min-width:0}
+  .tendies-item .file-info strong{display:block;font-size:15.5px;font-weight:700;color:#fff;word-break:break-word}
+  .tendies-item .file-info span{display:block;font-size:12.5px;color:var(--muted);margin-top:4px}
+  .tendies-item .dl-btn{
+    flex-shrink:0;display:inline-flex;align-items:center;gap:8px;
+    padding:13px 20px;border-radius:13px;
+    font-weight:700;font-size:14px;text-decoration:none;color:#fff;
+    background:linear-gradient(90deg,#fbbf24,#f472b6);
+    box-shadow:0 12px 28px -8px rgba(251,191,36,.75), inset 0 1px 0 rgba(255,255,255,.25);
+    transition:transform .3s cubic-bezier(.16,1,.3,1), box-shadow .3s;
+  }
+  .tendies-item .dl-btn:hover{
+    transform:translateY(-3px) scale(1.04);
+    box-shadow:0 18px 40px -8px rgba(244,114,182,.85), inset 0 1px 0 rgba(255,255,255,.3);
+  }
+  .tendies-item .dl-btn:active{transform:translateY(0) scale(.97)}
+  .tendies-empty{
+    text-align:center;padding:44px 22px;border-radius:20px;
+    background:rgba(255,255,255,.04);border:1px dashed rgba(255,255,255,.18);
+    color:var(--muted);font-size:15px;line-height:1.7;
+  }
+  .tendies-empty strong{color:#fff}
+  .tendies-hint{
+    margin-top:24px;padding:17px 20px;border-radius:16px;
+    background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.32);
+    color:#fde68a;font-size:13.5px;line-height:1.6;
+  }
+  .tendies-hint code{background:rgba(255,255,255,.1);padding:2px 7px;border-radius:6px;color:#67e8f9}
+
   .overlay-scroll::-webkit-scrollbar{width:8px}
   .overlay-scroll::-webkit-scrollbar-track{background:transparent}
   .overlay-scroll::-webkit-scrollbar-thumb{background:rgba(255,255,255,.15);border-radius:4px}
@@ -435,9 +490,9 @@
     .overlay-inner{padding:78px 0 76px}
     .step{padding:20px;gap:15px}
     .step-num{width:36px;height:36px;font-size:14px}
-    .ipa-item{padding:16px;gap:13px;flex-wrap:wrap}
-    .ipa-item .file-icon{width:44px;height:44px;font-size:20px}
-    .ipa-item .dl-btn{padding:11px 16px;font-size:13px;width:100%;justify-content:center;margin-top:10px}
+    .ipa-item,.tendies-item{padding:16px;gap:13px;flex-wrap:wrap}
+    .ipa-item .file-icon,.tendies-item .file-icon{width:44px;height:44px;font-size:20px}
+    .ipa-item .dl-btn,.tendies-item .dl-btn{padding:11px 16px;font-size:13px;width:100%;justify-content:center;margin-top:10px}
   }
 </style>
 </head>
@@ -484,6 +539,10 @@
     <button class="app-btn library" data-target="overlay-library">
       <span class="arrow">→</span><span class="emoji">📚</span>
       <span class="label"><strong>Библиотека IPA</strong><span>скачать файлы</span></span>
+    </button>
+    <button class="app-btn tendies" data-target="overlay-tendies">
+      <span class="arrow">→</span><span class="emoji">🧪</span>
+      <span class="label"><strong>Библиотека Tendies</strong><span>файлы .tendies</span></span>
     </button>
   </div>
 
@@ -605,6 +664,19 @@
   </div></div>
 </div>
 
+<!-- Библиотека Tendies -->
+<div class="overlay tendies" id="overlay-tendies">
+  <div class="overlay-bg"></div>
+  <button class="close-btn" data-close aria-label="Закрыть">✕</button>
+  <div class="overlay-scroll"><div class="overlay-inner">
+    <div class="ov-head"><div class="ov-icon">🧪</div><h2 class="ov-title">Библиотека Tendies</h2><p class="ov-sub">Файлы <code>.tendies</code> из папки <code>TENDIES</code></p></div>
+    <div class="tendies-list" id="tendies-list"></div>
+    <div class="tendies-hint">
+      💡 Положите файлы <code>.tendies</code> в папку <code>TENDIES</code> проекта и добавьте их имена в <code>TENDIES/index.json</code>.
+    </div>
+  </div></div>
+</div>
+
 <script>
   /* ===== ЧАСТИЦЫ ===== */
   (function(){
@@ -634,6 +706,7 @@
     document.body.style.overflow = 'hidden';
     el.querySelector('.overlay-scroll').scrollTop = 0;
     if(id === 'overlay-library') loadIpaList();
+    if(id === 'overlay-tendies') loadTendiesList();
   }
   function closeAll(){
     overlays.forEach(o=>o.classList.remove('open'));
@@ -645,7 +718,6 @@
   document.addEventListener('keydown', e=>{ if(e.key === 'Escape') closeAll(); });
 
   /* ===== БИБЛИОТЕКА IPA ===== */
-  // Внешние IPA (GitHub Releases) — показываются всегда
   const EXTERNAL_IPA = [
     {
       name: "SwissKnife.ipa",
@@ -700,10 +772,8 @@
     if(ipaLoaded) return;
     ipaLoaded = true;
 
-    // 1) Внешние ссылки (SwissKnife, Minecraft) — всегда
     const files = EXTERNAL_IPA.slice();
 
-    // 2) Локальные файлы из IPAS/index.json
     try{
       const res = await fetch('IPAS/index.json', {cache:'no-store'});
       if(res.ok){
@@ -711,9 +781,8 @@
         const local = Array.isArray(data) ? data : (data && Array.isArray(data.files) ? data.files : []);
         local.forEach(name => files.push(name));
       }
-    }catch(e){ /* тихо игнорируем */ }
+    }catch(e){}
 
-    // 3) Если index.json не сработал — пробуем листинг папки IPAS/
     if(files.length === EXTERNAL_IPA.length){
       try{
         const res = await fetch('IPAS/', {cache:'no-store'});
@@ -730,6 +799,72 @@
     }
 
     renderIpaList(files);
+  }
+
+  /* ===== БИБЛИОТЕКА TENDIES ===== */
+  let tendiesLoaded = false;
+
+  function renderTendiesList(files){
+    const list = document.getElementById('tendies-list');
+    if(!list) return;
+
+    if(!files || files.length === 0){
+      list.innerHTML = `
+        <div class="tendies-empty">
+          <strong>Пока пусто.</strong><br>
+          Положите файлы <code>.tendies</code> в папку <code>TENDIES</code> проекта — они появятся здесь.
+        </div>`;
+      return;
+    }
+
+    list.innerHTML = files.map((item, i) => {
+      const name = typeof item === 'string' ? item : item.name;
+      const url  = typeof item === 'string' ? ('TENDIES/' + encodeURIComponent(item)) : item.url;
+      return `
+        <div class="tendies-item" style="animation-delay:${i * 0.06}s">
+          <div class="file-icon">🧪</div>
+          <div class="file-info">
+            <strong>${escapeHtml(name)}</strong>
+            <span>Tendies-файл · нажмите «Скачать»</span>
+          </div>
+          <a class="dl-btn" href="${escapeHtml(url)}" download="${escapeHtml(name)}" target="_blank" rel="noopener">⬇ Скачать</a>
+        </div>`;
+    }).join('');
+  }
+
+  async function loadTendiesList(){
+    if(tendiesLoaded) return;
+    tendiesLoaded = true;
+
+    let files = [];
+
+    // 1) Пробуем TENDIES/index.json
+    try{
+      const res = await fetch('TENDIES/index.json', {cache:'no-store'});
+      if(res.ok){
+        const data = await res.json();
+        const local = Array.isArray(data) ? data : (data && Array.isArray(data.files) ? data.files : []);
+        local.forEach(name => files.push(name));
+      }
+    }catch(e){}
+
+    // 2) Если index.json не сработал — пробуем листинг папки TENDIES/
+    if(files.length === 0){
+      try{
+        const res = await fetch('TENDIES/', {cache:'no-store'});
+        if(res.ok){
+          const html = await res.text();
+          const doc = new DOMParser().parseFromString(html, 'text/html');
+          const links = Array.from(doc.querySelectorAll('a[href]'))
+            .map(a => decodeURIComponent(a.getAttribute('href')))
+            .filter(h => /\.tendies$/i.test(h))
+            .map(h => h.split('/').pop());
+          files = Array.from(new Set(links));
+        }
+      }catch(e){}
+    }
+
+    renderTendiesList(files);
   }
 </script>
 
